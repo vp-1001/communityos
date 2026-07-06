@@ -151,7 +151,8 @@ export default function AIAssistant() {
   ]);
   const [inputText, setInputText] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const messagesEndRef = useRef(null);
+  const chatContainerRef = useRef(null);
+  const initialLoad = useRef(true);
 
   const quickPrompts = [
     'Analyze hospital capacity bottleneck',
@@ -161,7 +162,17 @@ export default function AIAssistant() {
   ];
 
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    if (initialLoad.current) {
+      initialLoad.current = false;
+      return;
+    }
+
+    const container = chatContainerRef.current;
+    if (container) {
+      requestAnimationFrame(() => {
+        container.scrollTop = container.scrollHeight;
+      });
+    }
   }, [messages, isLoading]);
 
   const handleSendMessage = async (text) => {
@@ -222,7 +233,7 @@ export default function AIAssistant() {
         </div>
       </div>
 
-      <div className="flex-1 space-y-3 overflow-y-auto bg-[radial-gradient(circle_at_top,_rgba(59,130,246,0.08),_transparent_42%)] p-3">
+      <div ref={chatContainerRef} className="flex-1 space-y-3 overflow-y-auto bg-[radial-gradient(circle_at_top,_rgba(59,130,246,0.08),_transparent_42%)] p-3">
         {messages.map((msg, index) => (
           <div key={index} className={`flex flex-col ${msg.sender === 'user' ? 'ml-auto max-w-[80%] items-end' : 'mr-auto w-full items-start'}`}>
             {msg.sender === 'user' ? (
@@ -242,7 +253,6 @@ export default function AIAssistant() {
             <span>Gemini analyzing city sensor data...</span>
           </div>
         )}
-        <div ref={messagesEndRef} />
       </div>
 
       <div className="flex gap-2 overflow-x-auto border-t border-slate-800/80 bg-slate-950/70 px-3 py-2">
