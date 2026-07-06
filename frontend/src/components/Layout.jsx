@@ -76,7 +76,7 @@ export default function Layout({ children }) {
           </div>
         </aside>
 
-        <main className="flex-1 overflow-y-auto bg-[radial-gradient(circle_at_top,_rgba(30,41,59,0.32),_transparent_38%)]">
+        <main className="flex-1 bg-[radial-gradient(circle_at_top,_rgba(30,41,59,0.32),_transparent_38%)]">
           {children}
         </main>
       </div>
